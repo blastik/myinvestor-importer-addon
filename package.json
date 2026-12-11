@@ -30,8 +30,8 @@
     "test:watch": "vitest"
   },
   "peerDependencies": {
-    "@wealthfolio/addon-sdk": "^3.13.1",
-    "@wealthfolio/ui": "^3.13.1",
+    "@wealthfolio/addon-sdk": "^3.12.0",
+    "@wealthfolio/ui": "^3.12.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
