@@ -328,10 +328,50 @@ var separadorDecimales = ',';
 	 <td>97.401,46</td>
 	</tr>
 
+	<tr>
+		<td align="center">11/08/2026&nbsp;</td>
+		<td align="center">11/08/2026&nbsp;</td>
+		<td>INTERESES S/F</td>
+		<td>liq intereses julio promo</td>
+		<td>A</td>
+		<td>+4,29</td>
+		<td>97.405,75</td>
+	</tr>
+
+	<tr>
+		<td align="center">11/08/2026&nbsp;</td>
+		<td align="center">11/08/2026&nbsp;</td>
+		<td>RETE.LIQUIDA</td>
+		<td>Ret. liq intereses julio promo</td>
+		<td>C</td>
+		<td>-0.82</td>
+		<td>97.404,93</td>
+	</tr>
+
+	<tr>
+		<td align="center">11/08/2026&nbsp;</td>
+		<td align="center">11/08/2026&nbsp;</td>
+		<td>INTERESES S/F</td>
+		<td>regularizacion intereses julio</td>
+		<td>C</td>
+		<td>-1,48</td>
+		<td>97.403,45</td>
+	</tr>
+
+ <tr>
+   <td align="center">11/08/2026&nbsp;</td>
+   <td align="center">11/08/2026&nbsp;</td>
+   <td>RETE.LIQUIDA</td>
+   <td>regularizacion intereses julio</td>
+   <td>A</td>
+   <td>+0,28</td>
+   <td>97.403,73</td>
+  </tr>
+
   <tr>
    <td align="center">11/08/2027</td>
    <td colspan="5">Saldo Final</td>
-   <td>97.401,46</td>
+   <td>97.403,73</td>
   </tr>
 
    </table>
