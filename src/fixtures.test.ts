@@ -63,7 +63,7 @@ describe("real-export fixtures", () => {
     const movimientos = parseMyInvestorHtml(movimientosHtml);
     if (fondos.kind !== "fondos" || movimientos.kind !== "movimientos") throw new Error("wrong kind");
     expect(fondos.rows).toHaveLength(15);
-    expect(movimientos.rows).toHaveLength(29);
+    expect(movimientos.rows).toHaveLength(33);
   });
 
   describe("end-to-end transform", () => {
@@ -87,7 +87,7 @@ describe("real-export fixtures", () => {
       // DEPOSIT, 5 WITHDRAWAL).
       // Plus 8 conversion rows: the August N:M switch (2 leaving funds into
       // 3 fragments of a new fund over 2 days) as 4 OUT/IN pairs.
-      expect(activities).toHaveLength(39);
+      expect(activities).toHaveLength(43);
       // APERTURA + a genuinely-unmatched fondos SUSCRIPCION (SAMPLE EMERGING
       // MARKETS — no counterpart in this movimientos export at all, by
       // shares or by name) + two genuinely-unmatched movimientos SUSCRIPCION

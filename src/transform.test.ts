@@ -368,14 +368,26 @@ describe("cash-only movimientos rows", () => {
     }
   });
 
-  it("maps LIQUIDAC. INTERESES to INTEREST", () => {
-    const { activities } = transform([], [movRow({ tipo: "LIQUIDAC. INTERESES", importe: "+0,04" })], CONFIG);
+  it("maps positive INTERESES S/F to INTEREST", () => {
+    const { activities } = transform([], [movRow({ tipo: "INTERESES S/F", importe: "+82,00" })], CONFIG);
     expect(activities[0].activityType).toBe("INTEREST");
   });
 
-  it("maps CARGO RETENCION A CUENTA to TAX", () => {
-    const { activities } = transform([], [movRow({ tipo: "CARGO RETENCION A CUENTA", importe: "-0,01" })], CONFIG);
+  it("maps negative INTERESES S/F to FEE with REVERSAL subtype", () => {
+    const { activities } = transform([], [movRow({ tipo: "INTERESES S/F", importe: "-82,00" })], CONFIG);
+    expect(activities[0].activityType).toBe("FEE");
+    expect(activities[0].subtype).toBe("REVERSAL");
+  });
+
+  it("maps negative RETE.LIQUIDA to TAX", () => {
+    const { activities } = transform([], [movRow({ tipo: "RETE.LIQUIDA", importe: "-82,00" })], CONFIG);
     expect(activities[0].activityType).toBe("TAX");
+  });
+
+  it("maps positive RETE.LIQUIDA to CREDIT with REFUND subtype", () => {
+    const { activities } = transform([], [movRow({ tipo: "RETE.LIQUIDA", importe: "+82,00" })], CONFIG);
+    expect(activities[0].activityType).toBe("CREDIT");
+    expect(activities[0].subtype).toBe("REFUND");
   });
 
   it("maps ABONO PROMOCION to CREDIT with BONUS subtype", () => {
