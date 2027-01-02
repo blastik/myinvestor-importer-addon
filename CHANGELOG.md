@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.1.0] - 2027-01-02
+
+### Added
+
+- Added two new operations:
+  - **INTERESES S/F:** Represents interest credited to the remunerated account. This can be the initial promotional interest payment or a subsequent adjustment to previously credited interest. A positive amount represents additional interest credited, while a negative amount represents a reduction or reversal of interest previously credited.
+  - **RETE.LIQUIDA:** Represents the withholding tax associated with the interest. A negative amount represents tax withheld from the credited interest, while a positive amount represents a refund of withholding previously applied.
+
+### Migration
+
+- Re-importing does not automatically delete an activity previously created for the same row with the opposite sign/type. Anyone who imported an `INTERESES S/F` or `RETE.LIQUIDA` row under the old mapping may need to delete that old activity manually after re-importing.
+
 ## [2.0.0] - 2026-11-03
 
 ### Changed

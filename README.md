@@ -75,6 +75,10 @@ a smaller/less accurate picture — see below.
 | `ABONO PROMOCION` | `CREDIT` (subtype `BONUS`) |
 | `TRANSFERENCIA SEPA`, `TRANSFERENCIA INMEDIATA`, `ABONO POR TRASPASO`, `BIZUM RECIBIDO` | `DEPOSIT` |
 | `CARGO POR TRASPASO`, `TRANSF INMEDIATA EMITIDA`, `BIZUM ENVIADO`, `COMPRA COMERCIO O/L` (card purchase) | `WITHDRAWAL` |
+| `INTERESES S/F` positive | `INTEREST` |
+| `INTERESES S/F` negative |  `FEE` (subtype `REVERSAL`) — a real cash outflow like `WITHDRAWAL`, but doesn't inflate `net_contribution` |
+| `RETE.LIQUIDA` positive | `CREDIT` (subtype `REFUND`) |
+| `RETE.LIQUIDA` negative | `TAX` |
 | `APERTURA` | Skipped (account-opening marker, zero amount) |
 
 ## Avoiding duplicates with other addons/accounts
