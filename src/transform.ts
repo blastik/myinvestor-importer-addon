@@ -748,16 +748,16 @@ export function transform(
     if (r.tipo === "LIQUIDAC. INTERESES" || r.tipo === "INTERESES S/F") {
       if (amt >= 0) {
         drafts.push(cashAct(accountId, "INTEREST", r.fechaOperacion, orderHint, absAmt, r.concepto));
-      }else {
-        drafts.push(cashAct(accountId, "TAX", r.fechaOperacion, orderHint, absAmt, r.concepto))
+      } else {
+        drafts.push(cashAct(accountId, "FEE", r.fechaOperacion, orderHint, absAmt, r.concepto, "REVERSAL"));
       }
       continue;
     }
 
     if (r.tipo === "CARGO RETENCION A CUENTA" || r.tipo === "RETE.LIQUIDA") {
       if (amt >= 0) {
-        drafts.push(cashAct(accountId, "INTEREST", r.fechaOperacion, orderHint, absAmt, r.concepto))
-      }else {
+        drafts.push(cashAct(accountId, "CREDIT", r.fechaOperacion, orderHint, absAmt, r.concepto, "REFUND"));
+      } else {
         drafts.push(cashAct(accountId, "TAX", r.fechaOperacion, orderHint, absAmt, r.concepto));
       }
       continue;
